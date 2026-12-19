@@ -1,4 +1,11 @@
-@import "tailwindcss";
+/*
+ * Only the card sources feed the shipped stylesheet. Automatic detection is off
+ * on purpose: it also scans the README and the dev-only preview, and every stray
+ * word that looks like a utility ends up in the bundle injected into HA.
+ */
+@import "tailwindcss" source(none);
+@source "./cards";
+@source "./utils";
 
 
 @theme {  

@@ -1,0 +1,3 @@
+/* Styles for the dev preview chrome only - the cards bring their own (App.css) */
+@import "tailwindcss" source(none);
+@source "../preview";

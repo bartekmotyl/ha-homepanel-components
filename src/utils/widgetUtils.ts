@@ -60,3 +60,29 @@ export function findInNumberRange(spec: string, value: string): string | undefin
   }
   return undefined
 }
+
+/**
+ * Calls a Home Assistant service given as a "domain.service" string, with an
+ * optional ":entity_id" suffix (e.g. "script.turn_on:script.movie_mode").
+ * Entries in `serviceData` take precedence over the suffix.
+ */
+export function callHassService(
+  hass: HomeAssistant | undefined,
+  serviceSpec: string | undefined,
+  serviceData: Record<string, unknown> = {}
+) {
+  if (!hass || !serviceSpec) return
+
+  const [servicePart, entityPart] = serviceSpec.split(":")
+  const dotIndex = servicePart.indexOf(".")
+  if (dotIndex === -1) return
+  const domain = servicePart.slice(0, dotIndex).trim()
+  const service = servicePart.slice(dotIndex + 1).trim()
+  if (!domain || !service) return
+
+  const data = entityPart?.trim()
+    ? { entity_id: entityPart.trim(), ...serviceData }
+    : serviceData
+
+  hass.callService(domain, service, data)
+}

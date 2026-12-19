@@ -24,6 +24,7 @@ export function TabsCard({ config }: CardProps) {
       <div className="flex flex-row w-full pb-1">
         {configTyped?.pages.map((tab, index) => (
           <div
+            key={tab.title}
             className={`p-2 ${
               activeTabIndex === index
                 ? " border-b-green-700"
@@ -37,6 +38,7 @@ export function TabsCard({ config }: CardProps) {
       </div>
       {configTyped?.pages.map((tab, index) => (
         <div
+          key={tab.title}
           className="w-full flex-1 flex flex-row flex-wrap content-start gap-1 overflow-y-auto p-1"
           style={{ display: index === activeTabIndex ? "flex" : "none" }}
         >

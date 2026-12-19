@@ -27,6 +27,18 @@ const audioElements = new Map<string, HTMLAudioElement>()
 
 let instanceCounter = 0
 
+function getTimerKey(
+  config: TimerWidgetCardConfig | undefined,
+  fallbackId: number,
+): string {
+  // Prefer HA-injected card position (stable across remounts)
+  if (config?.index !== undefined) {
+    return `timer-v${config.view_index ?? 0}-i${config.index}`
+  }
+  // Fallback for dev/testing environments where HA doesn't inject index
+  return `timer-instance-${fallbackId}`
+}
+
 function playSound(key: string, soundPath: string) {
   // Get or create audio element
   let audio = audioElements.get(key)
@@ -75,12 +87,12 @@ export function TimerWidgetCard({ config }: CardProps) {
   const duration = configTyped?.duration ?? 60
   const sound = configTyped?.sound
 
-  // Stable unique key per component instance
+  // Stable fallback ID for environments where HA doesn't inject config.index
   const instanceId = useRef<number | null>(null)
   if (instanceId.current === null) {
     instanceId.current = ++instanceCounter
   }
-  const timerKey = `timer-${instanceId.current}`
+  const timerKey = getTimerKey(configTyped, instanceId.current)
 
   // Force re-render trigger
   const [, setTick] = useState(0)

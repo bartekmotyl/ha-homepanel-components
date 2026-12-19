@@ -8,6 +8,8 @@ import { SimpleCoverCard } from "./cards/SimpleCoverCard"
 import { TimerWidgetCard } from "./cards/TimerWidgetCard"
 import { ClockWidgetCard } from "./cards/ClockWidgetCard"
 import { IframeWidgetCard } from "./cards/IframeWidgetCard"
+import { PushButtonCard } from "./cards/PushButtonCard"
+import { SwitchButtonCard } from "./cards/SwitchButtonCard"
 
 // function loadCSS(url: string) {
 //   const link = document.createElement("link")
@@ -33,3 +35,5 @@ registerCard("ha-homepanel-simple-cover", SimpleCoverCard)
 registerCard("ha-homepanel-timer-widget", TimerWidgetCard)
 registerCard("ha-homepanel-clock", ClockWidgetCard)
 registerCard("ha-homepanel-iframe", IframeWidgetCard)
+registerCard("ha-homepanel-push-button", PushButtonCard)
+registerCard("ha-homepanel-switch-button", SwitchButtonCard)
